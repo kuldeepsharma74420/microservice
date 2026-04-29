@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: hotel-management
+data:
+  EUREKA_URL: http://service-registry:8761/eureka
+
+  # All services now point to the same MySQL instance
+  AUTH_DB_URL: jdbc:mysql://mysql:3306/auth_service_db?createDatabaseIfNotExist=true
+  ROOM_DB_URL: jdbc:mysql://mysql:3306/room_db?createDatabaseIfNotExist=true
+  RESERVATION_DB_URL: jdbc:mysql://mysql:3306/reservation_db?createDatabaseIfNotExist=true
+  STAFF_DB_URL: jdbc:mysql://mysql:3306/staff_db?createDatabaseIfNotExist=true
+  PAYMENT_DB_URL: jdbc:mysql://mysql:3306/payment_db?createDatabaseIfNotExist=true
+
